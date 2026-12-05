@@ -111,15 +111,28 @@ def translate_for_voice(text_en: str, lang_label: str) -> str:
     return f"आपकी व्यवसाय अवसर रिपोर्ट तैयार है। {text_en}"
 
 def ask_voice_copilot(question: str, context: dict, lang_label: str) -> str:
-    biz = context.get("business", "your venture")
-    loc = context.get("location", "your area")
-    cust = context.get("customers", "your customers")
+    biz = str(context.get("business", "your venture"))
+    loc = str(context.get("location", "your area"))
+    cust = str(context.get("customers", "your customers"))
     score = context.get("score", 75)
     issues = context.get("issues", [])
-    top_issue = issues[0][0] if issues else "service quality"
-    top_opp = issues[0][2]["opportunity"] if issues else "start with a small trial offer"
 
-    api_key = st.secrets.get("GEMINI_API_KEY", None) if hasattr(st, "secrets") else None
+    top_issue = "service quality"
+    top_opp = "start with a small trial offer"
+    if issues and isinstance(issues, list) and len(issues) > 0:
+        first = issues[0]
+        if isinstance(first, (list, tuple)) and len(first) >= 3:
+            top_issue = str(first[0])
+            if isinstance(first[2], dict):
+                top_opp = str(first[2].get("opportunity", top_opp))
+
+    api_key = None
+    try:
+        if "GEMINI_API_KEY" in st.secrets:
+            api_key = st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        api_key = None
+
     if HAS_GENAI and api_key:
         try:
             client = genai.Client(api_key=api_key)
@@ -127,23 +140,40 @@ def ask_voice_copilot(question: str, context: dict, lang_label: str) -> str:
                 f"You are MarketGap AI's friendly Voice Business Guide helping a woman entrepreneur or community problem-solver in India. "
                 f"Respond in {lang_label} using simple, encouraging everyday words (under 110 words). "
                 f"Idea: {biz} in {loc} helping {cust}. Opportunity Score: {score}/100. "
-                f"Main Problems Found: {[i[0] for i in issues]}. Best Solution: {top_opp}. "
+                f"Main Problem: {top_issue}. Best Solution: {top_opp}. "
                 f"User Question: {question}"
             )
             response = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
-            return response.text
+            if response and response.text:
+                return response.text
         except Exception:
             pass
 
-    q = question.lower()
+    q = str(question).lower()
     if any(w in q for w in ["price", "pricing", "cost", "charge", "rupee"]):
-        ans = f"Simple Pricing Plan for {biz} in {loc}: Start with a small Trial Pack at Rs 149 to Rs 199 so new customers can test your quality without hesitation. Once they love it, offer a Weekly Pack at Rs 799 to Rs 999 for steady income."
+        ans = (
+            f"Simple Pricing Plan for {biz} in {loc}: "
+            f"Start with a small Trial Pack at Rs 149 to Rs 199 so new customers can test your quality without hesitation. "
+            f"Once they love it, offer a Weekly Pack at Rs 799 to Rs 999 for steady income."
+        )
     elif any(w in q for w in ["whatsapp", "message", "marketing", "promote", "caption", "post"]):
-        ans = f"Ready-to-Send WhatsApp Message: Hello! Tired of {top_issue.lower()}? At {biz} in {loc}, we make fresh, reliable solutions specially for {cust}. Try our starter offer this week! Reply YES to see today's options."
+        ans = (
+            f"Ready-to-Send WhatsApp Message: "
+            f"Hello! Tired of {top_issue.lower()}? At {biz} in {loc}, we make fresh, reliable solutions specially for {cust}. "
+            f"Try our starter offer this week! Reply YES to see today's options."
+        )
     elif any(w in q for w in ["risk", "challenge", "problem", "fail", "careful", "mistake"]):
-        ans = f"Two Mistakes to Avoid in {loc}: First, do not spend money on bulk packaging before 10 to 15 real people buy your trial offer. Second, serve a 3 to 5 kilometer area near your home really well before expanding."
+        ans = (
+            f"Two Mistakes to Avoid in {loc}: "
+            f"First, do not spend money on bulk packaging before 10 to 15 real people buy your trial offer. "
+            f"Second, serve a 3 to 5 kilometer area near your home really well before expanding."
+        )
     else:
-        ans = f"Your Opportunity Score for {biz} is {score} out of 100. Your strongest advantage is fixing {top_issue}. Next Step: {top_opp} Test this with 10 local customers in {loc} this week."
+        ans = (
+            f"Your Opportunity Score for {biz} is {score} out of 100. "
+            f"Your strongest advantage is fixing {top_issue}. "
+            f"Next Step: {top_opp} Test this with 10 local customers in {loc} this week."
+        )
     return translate_for_voice(ans, lang_label)
 if "report_context" not in st.session_state:
     st.session_state.report_context = None
