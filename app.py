@@ -434,23 +434,26 @@ if st.session_state.report_context:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
             if msg["role"] == "assistant" and HAS_GTTS:
-                if st.button("🔊 Listen to Answer", key=f"tts_msg_{idx}"):
-                    if st.button("🔊 Listen to Answer", key=f"tts_msg_{idx}"):
-                        with st.spinner("Generating audio..."):
-                            try:
-                                tts = gTTS(text=msg["content"], lang="en")
-                                audio_fp = io.BytesIO()
-                                tts.write_to_fp(audio_fp)
-                                audio_fp.seek(0)
-                                st.audio(audio_fp, format="audio/mp3")
-                            except Exception as e:
-                                st.error(f"Audio generation failed: {e}")
+                if st.button("🔊 Listen to Answer", key=f"hist_tts_{idx}_{len(st.session_state.chat_history)}"):
+                    msg_audio = make_audio(msg["content"], voice_lang)
+                    if msg_audio:
+                        st.audio(msg_audio, format="audio/mp3")
 
-        # Chat input box at the bottom
-    user_question = st.chat_input("Ask a follow-up question about your market gap report...")
-    if quick_prompt:
-        user_question = quick_prompt
+    user_question = st.chat_input("Ask the AI Voice Assistant about pricing, WhatsApp outreach, or next steps...")
+    active_query = quick_prompt or user_question
 
-    if user_question:
-        st.session_state.chat_history.append({"role": "user", "content": user_question})
-        st.rerun()
+    if active_query:
+        st.session_state.chat_history.append({"role": "user", "content": active_query})
+        with st.chat_message("user"):
+            st.markdown(active_query)
+        reply = ask_voice_copilot(active_query, ctx, voice_lang)
+        st.session_state.chat_history.append({"role": "assistant", "content": reply})
+        with st.chat_message("assistant"):
+            st.markdown(reply)
+            if HAS_GTTS:
+                reply_audio = make_audio(reply, voice_lang)
+                if reply_audio:
+                    st.audio(reply_audio, format="audio/mp3")
+
+st.divider()
+st.caption("MarketGap AI | Every Problem Holds a Possibility — Empowering Women Entrepreneurs & Everyday Problem-Solvers")
