@@ -31,7 +31,7 @@
 <br />
 <div align="center">
   <a href="https://github.com/mirjimlabhoomika-cell/MARKETGAP-AI">
-    <img src="images/logo.png" alt="Logo" width="80" height="80">
+    
   </a>
 
   <h3 align="center">MARKETGAP-AI</h3>
@@ -83,9 +83,9 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
-[![Product Name Screen Shot][product-screenshot]](https://example.com)
 
-There are many great README templates available on GitHub; however, I didn't find one that really suited my needs so I created this enhanced one. I want to create a README template so amazing that it'll be the last one you ever need -- I think this is it.
+
+**MARKETGAP-AI** is an AI-powered Python application designed to analyze market trends, identify unmet customer needs, and uncover actionable business opportunities.
 
 Here's why:
 * Your time should be focused on creating something amazing. A project that solves a problem and helps others
@@ -104,14 +104,8 @@ Use the `BLANK_README.md` to get started.
 
 This section should list any major frameworks/libraries used to bootstrap your project. Leave any add-ons/plugins for the acknowledgements section. Here are a few examples.
 
-* [![Next][Next.js]][Next-url]
-* [![React][React.js]][React-url]
-* [![Vue][Vue.js]][Vue-url]
-* [![Angular][Angular.io]][Angular-url]
-* [![Svelte][Svelte.dev]][Svelte-url]
-* [![Laravel][Laravel.com]][Laravel-url]
-* [![Bootstrap][Bootstrap.com]][Bootstrap-url]
-* [![JQuery][JQuery.com]][JQuery-url]
+* Python
+* AI / Machine Learning
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -125,35 +119,29 @@ To get a local copy up and running follow these simple example steps.
 
 ### Prerequisites
 
-This is an example of how to list things you need to use the software and how to install them.
-* npm
-  ```sh
+* Python 3.8+
+* pip
   pip install -r requirements.txt npm@latest -g
   ```
 
 ### Installation
 
-_Below is an example of how you can instruct your audience on installing and setting up your app. This template doesn't rely on any external dependencies or services._
-
-1. Get a free API Key at [https://example.com](https://example.com)
-2. Clone the repo
+1. Clone the repo
    ```sh
-   git clone https://github.com/mirjimlabhoomika-cell/MARKETGAP-AI.git
+   git clone https://github.com
    ```
-3. pip install -r requirements.txt
+2. Navigate to the project folder
+   ```sh
+   cd MARKETGAP-AI
+   ```
+3. Install Python dependencies
    ```sh
    pip install -r requirements.txt
    ```
-4. Enter your API in `config.js`
-   ```js
-   const API_KEY = 'ENTER YOUR API';
-   ```
-5. Change git remote url to avoid accidental pushes to base project
+4. Run the application
    ```sh
-   git remote set-url origin mirjimlabhoomika-cell/MARKETGAP-AI
-   git remote -v # confirm the changes
+   python app.py
    ```
-
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 
@@ -222,7 +210,7 @@ Distributed under the Unlicense License. See `LICENSE.txt` for more information.
 <!-- CONTACT -->
 ## Contact
 
-Bhoomika Mirjimla - [@your_twitter](https://twitter.com/your_username) - mirjimlabhoomika@gmail.com
+Bhoomika Mirjimla - mirjimlabhoomika@gmail.com
 
 Project Link: [https://github.com/your_username/MARKETGAP-AI](https://github.com/your_username/MARKETGAP-AI)
 
